@@ -18,11 +18,17 @@ from django.contrib import admin
 from django.urls import path, include
 from rest_framework.routers import DefaultRouter
 from core.views import UsuarioViewSet, PersonagemFavoritoViewSet, listar_personagens, criar_favorito
-from django.http import JsonResponse
-
-#teste de funcionamento inicial
-def home(request):
-    return JsonResponse({"mensagem": "API rodando"})
+from core.views import (
+    home,
+    UsuarioViewSet,
+    PersonagemFavoritoViewSet,
+    listar_personagens,
+    criar_favorito,
+    pagina_usuarios,
+    pagina_personagens,
+    pagina_criar_favorito,
+    pagina_favoritos,
+)
 
 #criando automaticamente as rotas
 router = DefaultRouter()
@@ -36,4 +42,8 @@ urlpatterns = [
     path('api/', include(router.urls)),
     path('api/personagens/', listar_personagens),
     path('api/criar-favorito/', criar_favorito),
+    path('usuarios/', pagina_usuarios),
+    path('favoritos/', pagina_favoritos),
+    path('personagens/', pagina_personagens),
+    path('criar-favorito/', pagina_criar_favorito),
 ]

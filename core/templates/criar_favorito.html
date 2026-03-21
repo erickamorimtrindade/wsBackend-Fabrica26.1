@@ -1,0 +1,42 @@
+{% extends 'base.html' %}
+
+{% block title %}Criar Favorito{% endblock %}
+
+{% block content %}
+<h2>Criar Favorito</h2>
+
+<label for="nome">Nome do personagem</label>
+<input id="nome" placeholder="Ex: Harry Potter">
+
+<label for="usuario">ID do usuário</label>
+<input id="usuario" placeholder="Ex: 1">
+
+<label for="nota">Nota</label>
+<input id="nota" placeholder="Ex: 10">
+
+<label for="comentario">Comentário</label>
+<textarea id="comentario" placeholder="Digite um comentário"></textarea>
+
+<button onclick="enviar()">Salvar</button>
+
+<div id="msg" class="msg"></div>
+
+<script>
+function enviar() {
+    fetch('/api/criar-favorito/', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+            nome: document.getElementById('nome').value,
+            usuario_id: document.getElementById('usuario').value,
+            nota: document.getElementById('nota').value,
+            comentario: document.getElementById('comentario').value
+        })
+    })
+    .then(res => res.json())
+    .then(data => {
+        document.getElementById('msg').innerText = JSON.stringify(data, null, 2);
+    });
+}
+</script>
+{% endblock %}

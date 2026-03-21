@@ -1,0 +1,26 @@
+{% extends 'base.html' %}
+
+{% block title %}Personagens{% endblock %}
+
+{% block content %}
+<h2>Personagens</h2>
+<ul id="lista"></ul>
+
+<script>
+fetch('/api/personagens/')
+.then(res => res.json())
+.then(data => {
+    const lista = document.getElementById('lista');
+
+    data.slice(0, 20).forEach(p => {
+        lista.innerHTML += `
+            <li>
+                <strong>${p.name}</strong><br>
+                Casa: ${p.house || 'Não informada'}<br>
+                Ator: ${p.actor || 'Não informado'}
+            </li>
+        `;
+    });
+});
+</script>
+{% endblock %}

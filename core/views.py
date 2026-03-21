@@ -6,6 +6,22 @@ from rest_framework.response import Response
 from .models import Usuario, PersonagemFavorito
 from .serializers import UsuarioSerializer, PersonagemFavoritoSerializer
 
+#Criando as views pro html
+def home(request):
+    return render(request, 'home.html')
+
+def pagina_usuarios(request):
+    return render(request, 'usuarios.html')
+
+def pagina_favoritos(request):
+    return render(request, 'favoritos.html')
+
+def pagina_personagens(request):
+    return render(request, 'personagens.html')
+
+def pagina_criar_favorito(request):
+    return render(request, 'criar_favorito.html')
+
 # fazendo a transcricao de json
 class UsuarioViewSet(viewsets.ModelViewSet):
     queryset = Usuario.objects.all()

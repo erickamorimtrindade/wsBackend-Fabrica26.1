@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+
+{% block title %}Favoritos{% endblock %}
+
+{% block content %}
+<h2>Favoritos</h2>
+<ul id="lista"></ul>
+
+<script>
+fetch('/api/favoritos/')
+.then(res => res.json())
+.then(data => {
+    const lista = document.getElementById('lista');
+    data.forEach(f => {
+        lista.innerHTML += `
+            <li>
+                <strong>${f.nome}</strong><br>
+                Casa: ${f.casa || 'Não informada'}<br>
+                Ator: ${f.ator_personagem || 'Não informado'}<br>
+                Nota: ${f.nota_pessoal}<br>
+                Comentário: ${f.comentario || 'Sem comentário'}
+            </li>
+        `;
+    });
+});
+</script>
+{% endblock %}
