@@ -20,7 +20,7 @@ class PersonagemFavorito(models.Model):
     data_salvo = models.DateTimeField(auto_now_add=True)
 
     def __str__(self):
-        return self.nome_personagem
+        return self.nome
     
     #Adicionando verificacao para evitar duplicatas no banco
     class Meta:
