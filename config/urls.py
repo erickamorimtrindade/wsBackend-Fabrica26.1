@@ -17,7 +17,7 @@ Including another URLconf
 from django.contrib import admin
 from django.urls import path, include
 from rest_framework.routers import DefaultRouter
-from core.views import UsuarioViewSet, PersonagemFavoritoViewSet, listar_personagens
+from core.views import UsuarioViewSet, PersonagemFavoritoViewSet, listar_personagens, criar_favorito
 from django.http import JsonResponse
 
 #teste de funcionamento inicial
@@ -35,4 +35,5 @@ urlpatterns = [
     path('', home),
     path('api/', include(router.urls)),
     path('api/personagens/', listar_personagens),
+    path('api/criar-favorito/', criar_favorito),
 ]

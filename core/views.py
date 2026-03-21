@@ -24,3 +24,44 @@ def listar_personagens(request):
     data = response.json()
 
     return Response(data)
+
+@api_view(['POST'])
+def criar_favorito(request):
+    nome = request.data.get('nome')
+    usuario_id = request.data.get('usuario_id')
+    nota = request.data.get('nota')
+    comentario = request.data.get('comentario')
+
+    if not nome:
+        return Response({"erro": "o campo nome_personagem é obrigatório"}, status=400)
+
+    url = "https://hp-api.onrender.com/api/characters"
+    response = requests.get(url)
+
+    if response.status_code != 200:
+        return Response({"erro": "erro ao consultar a API externa"}, status=500)
+
+    personagens = response.json()
+
+    personagem_encontrado = None
+
+    for personagem in personagens:
+        if personagem.get('name', '').lower() == nome.lower():
+            personagem_encontrado = personagem
+            break
+
+    if not personagem_encontrado:
+        return Response({"erro": "personagem não encontrado"}, status=404)
+
+    favorito = PersonagemFavorito.objects.create(
+        usuario_id=usuario_id,
+        id_personagem_api=personagem_encontrado.get('id', ''),
+        nome=personagem_encontrado.get('name', ''),
+        casa=personagem_encontrado.get('house', ''),
+        ator_personagem=personagem_encontrado.get('actor', ''),
+        nota_pessoal=nota,
+        comentario=comentario
+    )
+
+    serializer = PersonagemFavoritoSerializer(favorito)
+    return Response(serializer.data, status=201)
