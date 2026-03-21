@@ -1,4 +1,4 @@
-# # 🧙‍♂️ Sistema de Favoritos Harry Potter
+## 🧙‍♂️ Sistema de Favoritos Harry Potter
 
 API desenvolvida com **Django** e **Django REST Framework** para gerenciamento de usuários e personagens favoritos do universo Harry Potter.
 
@@ -14,7 +14,6 @@ O projeto também conta com páginas HTML integradas consumindo a própria API, 
 * Criação de favoritos a partir do nome do personagem
 * Bloqueio de favoritos duplicados por usuário
 * Interface web simples utilizando Django Templates
-* Edição e exclusão de favoritos via interface HTML
 
 ---
 
@@ -154,7 +153,7 @@ docker run -p 8000:8000 wsbackend
 
 ## 👨‍💻 Autor
 
-Erick Amorim
+Erick Amorim Trindade
 
 ---
 
