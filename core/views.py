@@ -52,6 +52,17 @@ def criar_favorito(request):
 
     if not personagem_encontrado:
         return Response({"erro": "personagem não encontrado"}, status=404)
+    
+    favorito_existente = PersonagemFavorito.objects.filter(
+    usuario_id=usuario_id,
+    id_personagem_api=personagem_encontrado.get('id', '')
+    ).first()
+
+    if favorito_existente:
+        return Response(
+            {"erro": "esse personagem já foi favoritado por esse usuário"},
+            status=400
+        )
 
     favorito = PersonagemFavorito.objects.create(
         usuario_id=usuario_id,

@@ -21,3 +21,12 @@ class PersonagemFavorito(models.Model):
 
     def __str__(self):
         return self.nome_personagem
+    
+    #Adicionando verificacao para evitar duplicatas no banco
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(
+                fields=['usuario', 'id_personagem_api'],
+                name='unique_favorito_por_usuario'
+            )
+        ]
