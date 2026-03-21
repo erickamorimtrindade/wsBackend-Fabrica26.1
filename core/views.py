@@ -1,5 +1,8 @@
+import requests
 from django.shortcuts import render
 from rest_framework import viewsets
+from rest_framework.decorators import api_view
+from rest_framework.response import Response
 from .models import Usuario, PersonagemFavorito
 from .serializers import UsuarioSerializer, PersonagemFavoritoSerializer
 
@@ -12,3 +15,11 @@ class UsuarioViewSet(viewsets.ModelViewSet):
 class PersonagemFavoritoViewSet(viewsets.ModelViewSet):
     queryset = PersonagemFavorito.objects.all()
     serializer_class = PersonagemFavoritoSerializer
+
+@api_view(['GET'])
+def listar_personagens(request):
+    url = "https://hp-api.onrender.com/api/characters"
+    response = requests.get(url)
+    data = response.json()
+
+    return Response(data)
