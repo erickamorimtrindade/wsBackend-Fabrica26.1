@@ -20,13 +20,16 @@ from rest_framework.routers import DefaultRouter
 from core.views import UsuarioViewSet, PersonagemFavoritoViewSet, listar_personagens
 from django.http import JsonResponse
 
+#teste de funcionamento inicial
 def home(request):
     return JsonResponse({"mensagem": "API rodando"})
 
+#criando automaticamente as rotas
 router = DefaultRouter()
 router.register(r'usuarios', UsuarioViewSet)
 router.register(r'favoritos', PersonagemFavoritoViewSet)
 
+# Adicionando Urls 
 urlpatterns = [
     path('admin/', admin.site.urls),
     path('', home),

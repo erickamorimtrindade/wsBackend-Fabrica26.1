@@ -1,7 +1,7 @@
 from django.db import models
 
-# Create your models here.
 
+# Criacao dos modelos usados 
 class Usuario(models.Model):
     nome = models.CharField(max_length=50)
     email = models.EmailField(unique=True)
